@@ -1,4 +1,8 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Александр Кузьмин. Дизайн и разработка сайтов, 3D-визуализация и моушн-дизайн. Работаю с брендами и студиями."><meta name="theme-color" content="#131111"><title>Александр Кузьмин — арт-директор, AI-креатор, моушн-дизайнер</title>
+<script>
+history.scrollRestoration='manual';
+if(location.hash) history.replaceState(null,'',location.pathname+location.search);
+</script>
 <link rel="stylesheet" href="city.css?v=9">
 <main><section id="home"><div id="scene" aria-hidden="true"><div></div><div></div></div>
 <header><a class="brand" href="#home"><svg class="mark" viewBox="0 0 40 40"><path id="petal" d="M19 19H10A9 9 0 0 1 1 10V1h9a9 9 0 0 1 9 9Z"/><use href="#petal" transform="rotate(90 20 20)"/><use href="#petal" transform="rotate(180 20 20)"/><use href="#petal" transform="rotate(270 20 20)"/></svg>AK PORTFOLIO</a>
@@ -64,7 +68,8 @@ document.querySelectorAll('a[href="#web"],a[href="#work"],a[href="#projects"]').
   e.preventDefault();history.pushState(null,'',a.hash);selectSection(a.hash,true)
 });
 const fromLink=()=>{if(['#web','#projects',...Object.keys(sections)].includes(location.hash))selectSection(location.hash,true);else if(!location.hash||location.hash==='#home')scrollTo(0,0)};
-addEventListener('hashchange',fromLink);selectSection(location.hash,false);requestAnimationFrame(fromLink);
+addEventListener('hashchange',fromLink);selectSection('#web',false);
+scrollTo({top:0,left:0,behavior:'instant'});
 const hero=document.querySelector('#home'),layers=document.querySelector('#scene').children;
 let dx=0,dy=0,x=0,y=0,frame=0;
 function drift(){
