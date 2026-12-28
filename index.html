@@ -1,0 +1,82 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Александр Кузьмин. Дизайн и разработка сайтов, 3D-визуализация и моушн-дизайн. Работаю с брендами и студиями."><meta name="theme-color" content="#131111"><title>Александр Кузьмин — арт-директор, AI-креатор, моушн-дизайнер</title>
+<link rel="stylesheet" href="city.css?v=9">
+<main><section id="home"><div id="scene" aria-hidden="true"><div></div><div></div></div>
+<header><a class="brand" href="#home"><svg class="mark" viewBox="0 0 40 40"><path id="petal" d="M19 19H10A9 9 0 0 1 1 10V1h9a9 9 0 0 1 9 9Z"/><use href="#petal" transform="rotate(90 20 20)"/><use href="#petal" transform="rotate(180 20 20)"/><use href="#petal" transform="rotate(270 20 20)"/></svg>AK PORTFOLIO</a>
+<details><summary aria-label="Меню"><i></i></summary><nav><a href="#work">CG-графика ↓</a><a href="#web">Веб-дизайн ↓</a><a href="https://t.me/Aleksandr_CGsever">Telegram ↗</a></nav></details></header>
+<div class="intro">AI-креатор, арт-директор<br>и моушн-дизайнер<p>Создаю сайты, рекламные ролики и графику для сцены. Соединяю 3D, анимацию и генеративную графику.</p></div>
+<p class="quote">Кадр заканчивается.<br>Мир за его краем<br>продолжается.</p>
+<h1>Александр<br>Кузьмин</h1>
+<a class="down" href="#projects" aria-label="Перейти к проектам"><span>↓</span>Избранные проекты<br>Сайты, моушн, 3D</a></section>
+
+<section id="projects">
+<div class="switch"><a href="#web"><sup>01</sup> Веб-дизайн</a><a href="#work"><sup>02</sup> CG-графика</a></div>
+<div id="web">
+<a class="case" href="https://cgsever.ru/" target="_blank" rel="noopener">
+<img src="sever-light.jpg" style="object-position:58% center" alt="Тёмный монолит на ступенях в лучах света">
+<small>01 / 02　 Действующий сайт</small>
+<h2>CG Север</h2><p>Сайт студии компьютерной графики. Продюсер может выбрать направление, посмотреть ролики целиком и сразу связаться с командой.</p><span>Открыть сайт ↗</span></a>
+<a class="case" href="demo.html" target="_blank" rel="noopener">
+<img src="depot.jpg" alt="Цистерна в промышленном ангаре">
+<small>02 / 02　 Прототип в доработке</small>
+<h2>INTERUNIS-IT</h2><p>Англоязычный сайт для «Интерюнис-ИТ», разработчика систем акустико-эмиссионного контроля. Чтобы показать инженерам, как проходит диагностика, мы сделали интерактивную модель цистерны. Её можно повернуть и посмотреть, где стоят датчики.</p><span>Открыть прототип ↗</span></a>
+</div>
+<div id="work" hidden><div class="row"><div class="filters"></div></div><div class="grid"></div></div>
+</section>
+<footer id="contact"><span>Александр Кузьмин / Контакты</span><a class="call" href="https://t.me/Aleksandr_CGsever">Обсудить проект ↗</a><p>Пришлите задачу, материалы и желаемую дату запуска. Я предложу подход, сроки и стоимость.</p><div class="row"><a href="https://www.behance.net/shuriqkuzmin">Behance ↗</a><a href="#home">Наверх ↑</a></div></footer></main>
+<dialog><div class="row"><span id="caption"></span><button onclick="dlg.close()">Закрыть ×</button></div><video controls playsinline></video></dialog>
+<script src="works.js?v=8"></script><script>
+const rail=document.querySelector('main'),dlg=document.querySelector('dialog'),player=dlg.querySelector('video'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+
+function watch(id,title){caption.textContent=title;player.src=id+'.mp4';dlg.showModal();player.play().catch(()=>{})}
+dlg.onclose=()=>{caption.replaceChildren();player.pause();player.removeAttribute('src');player.load()};
+const filters=document.querySelector('.filters'),grid=document.querySelector('.grid');
+const sections={'#work':'Все','#ads':'Рекламные ролики','#intros':'Заставки','#tv':'ТВ-заставки','#motion':'Моушн','#3d':'3D'};
+function renderGrid(hash){
+ const k=sections[hash];
+ for(const btn of filters.children)btn.setAttribute('aria-pressed',btn.dataset.section===hash);
+ grid.replaceChildren();
+ grid.classList.toggle('all',k==='Все');
+ for(const [title,tags,id,img,subtitle] of data){
+  if(k!=='Все'&&!tags.includes(k))continue;
+  const local=!img,a=document.createElement(local?'button':'a');
+  a.className='card';
+  if(local)a.onclick=()=>watch(id,title+(subtitle?' · '+subtitle:''));
+  else {a.href='https://www.behance.net/gallery/'+id;a.target='_blank';a.rel='noopener'}
+  a.innerHTML='<div class="photo"><img alt=""></div><div class="row"><span>'+title+(subtitle?'<em>'+subtitle+'</em>':'')+'</span><small>'+(local?(subtitle?'':tags[0]):'Behance')+'</small>'+(local?'▶':'↗')+'</div>';
+  const image=a.querySelector('img');image.onerror=()=>a.classList.add('unavailable');
+  image.src=local?(id==='luna'?'luna-intro':id)+'.jpg?v=9':'https://mir-s3-cdn-cf.behance.net/projects/'+(/^(170736735|169673889)/.test(id)?'808/':'max_808_webp/')+img;
+  grid.append(a);
+ }
+}
+for(const [hash,label] of Object.entries(sections)){
+ const b=document.createElement('button');b.textContent=label;b.dataset.section=hash;filters.append(b);
+ b.onclick=()=>{history.replaceState(null,'',hash);renderGrid(hash)};
+}
+const projects=document.querySelector('#projects'),webPanel=document.querySelector('#web'),cgPanel=document.querySelector('#work');
+function selectSection(hash,scroll){
+  const cg=Object.hasOwn(sections,hash);
+  if(cg)renderGrid(hash);
+  webPanel.hidden=cg;cgPanel.hidden=!cg;
+  for(const a of document.querySelectorAll('.switch a'))a.setAttribute('aria-current',a.hash===(cg?'#work':'#web')?'true':'false');
+  if(scroll)projects.scrollIntoView({behavior:reduce.matches?'instant':'smooth'});
+}
+document.querySelectorAll('a[href="#web"],a[href="#work"],a[href="#projects"]').forEach(a=>a.onclick=e=>{
+  e.preventDefault();history.pushState(null,'',a.hash);selectSection(a.hash,true)
+});
+const fromLink=()=>{if(['#web','#projects',...Object.keys(sections)].includes(location.hash))selectSection(location.hash,true);else if(!location.hash||location.hash==='#home')scrollTo(0,0)};
+addEventListener('hashchange',fromLink);selectSection(location.hash,false);requestAnimationFrame(fromLink);
+const hero=document.querySelector('#home'),layers=document.querySelector('#scene').children;
+let dx=0,dy=0,x=0,y=0,frame=0;
+function drift(){
+ x+=(dx-x)*.065;y+=(dy-y)*.065;
+ layers[0].style.transform='translate3d('+(-x*4)+'px,'+(-y*2)+'px,0)';
+ layers[1].style.transform='translate3d('+(-x*12)+'px,'+(-y*6)+'px,0)';
+ frame=Math.abs(dx-x)+Math.abs(dy-y)>.001?requestAnimationFrame(drift):0;
+}
+function aim(u,v){if(reduce.matches)return;dx=u;dy=v;if(!frame)frame=requestAnimationFrame(drift)}
+hero.onpointermove=e=>{if(e.pointerType==='mouse')aim(2*e.clientX/innerWidth-1,2*(e.clientY-hero.getBoundingClientRect().top)/hero.offsetHeight-1)};
+hero.onpointerleave=()=>aim(0,0);
+const menu=document.querySelector('details');
+document.addEventListener('click',e=>{if(!e.target.closest('summary'))menu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false});
+</script></html>
